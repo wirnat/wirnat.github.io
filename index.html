@@ -155,6 +155,11 @@
   }
   .panel .sub ~ .sub { margin-top: 36px; }
   .print-only { display: none !important; }
+  .panel .list + .sub { margin-top: 36px; }
+  .shots { display: grid; gap: 8px; margin-top: 14px; }
+  .shots a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+  .shots img { display: block; width: 100%; height: 100%; height: auto; transition: transform 0.3s; }
+  .shots a:hover img { transform: scale(1.03); }
   .lede p { margin: 0 0 16px; }
   .lede strong { color: var(--strong); font-weight: 500; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 32px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
@@ -315,7 +320,7 @@
     <div class="tabs-anchor" aria-hidden="true"></div>
     <div class="tabbar" role="tablist" aria-label="Work history">
       <button role="tab" id="tab-experience" aria-controls="experience" aria-selected="true">Experience<span class="count">5</span></button>
-      <button role="tab" id="tab-portfolio" aria-controls="portfolio" aria-selected="false" tabindex="-1">Portfolio<span class="count">4</span></button>
+      <button role="tab" id="tab-portfolio" aria-controls="portfolio" aria-selected="false" tabindex="-1">Portfolio<span class="count">8</span></button>
       <button role="tab" id="tab-side-hustle" aria-controls="side-hustle" aria-selected="false" tabindex="-1">Side hustle<span class="count">4</span></button>
     </div>
 
@@ -380,6 +385,7 @@
 
     <section id="portfolio" class="panel" role="tabpanel" aria-labelledby="tab-portfolio" tabindex="0" hidden>
       <h2 class="sec-title print-only">Portfolio</h2>
+      <h3 class="sub">Recent work, 2022 - now</h3>
       <ol class="list">
         <li class="card">
           <div class="meta">Karna</div>
@@ -429,6 +435,53 @@
               <span class="metric">process time <b>4 h to 2 h</b></span>
             </div>
             <ul class="chips" aria-label="Technologies"><li>Go microservices</li><li>QR activation</li></ul>
+          </div>
+        </li>
+      </ol>
+      <h3 class="sub">Earlier work, 2019 - 2021</h3>
+      <ol class="list">
+        <li class="card">
+          <div class="meta">2019 - 2020</div>
+          <div>
+            <h3>Refeed.id e-commerce platform</h3>
+            <p>An online-shop platform with payments, marketing tools, shop management, and reseller and dropship programs, connected to Viralmu and iPaymu. I built the core engine, the admin, reseller and dropshipper backends, a chatbot system and Store v2. I also built the payment flow: the iPaymu integration and split payments for dropshippers.</p>
+            <div class="metrics">
+              <span class="metric"><b>25K+</b> merchants</span>
+              <span class="metric"><b>93K+</b> promoters ready to dropship</span>
+              <span class="metric">up to <b>Rp200 million</b> in transactions per day (early 2021)</span>
+            </div>
+            <ul class="chips" aria-label="Technologies"><li>Payment gateway</li><li>iPaymu</li><li>Split payment</li><li>Chatbot</li></ul>
+          </div>
+        </li>
+        <li class="card">
+          <div class="meta">2020</div>
+          <div>
+            <h3>Dmarket.id for Denpasar Festival 2020</h3>
+            <p>A marketplace launched by the Denpasar city government to help local small businesses hit by COVID-19. We built it in August and September 2020 on top of Refeed and Viralmu. I built voucher purchase and redemption for the festival, plus the admin and API on the Refeed side.</p>
+            <div class="metrics">
+              <span class="metric">about <b>1,000</b> merchants</span>
+              <span class="metric">almost <b>Rp5 billion</b> in transactions</span>
+            </div>
+            <ul class="chips" aria-label="Technologies"><li>Marketplace</li><li>Vouchers</li><li>REST API</li></ul>
+          </div>
+        </li>
+        <li class="card">
+          <div class="meta">2020</div>
+          <div>
+            <h3>Kopebi Bali marketplace</h3>
+            <p>A marketplace for members of Kopebi, the Bank Indonesia staff cooperative in Bali, connected to Refeed and iPaymu. I built the merchant dashboard, the admin dashboard and payment by salary deduction.</p>
+            <ul class="chips" aria-label="Technologies"><li>Marketplace</li><li>iPaymu</li><li>Payroll payment</li></ul>
+          </div>
+        </li>
+        <li class="card">
+          <div class="meta">2020 - 2021</div>
+          <div>
+            <h3>Restaurant management and POS app</h3>
+            <p>A tablet app for a restaurant client that combines restaurant management with a POS. It covers dine in with a table layout, take away, delivery, bill management with merged bills, payment integration and kitchen management.</p>
+            <div class="shots">
+              <a href="img/resto-pos-order.webp" target="_blank" rel="noopener"><img src="img/resto-pos-order.webp" width="1083" height="677" loading="lazy" alt="Order screen with menu categories, item cards and the bill for table 6"></a>
+            </div>
+            <ul class="chips" aria-label="Technologies"><li>Flutter</li><li>Tablet POS</li><li>Payment integration</li></ul>
           </div>
         </li>
       </ol>
