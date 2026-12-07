@@ -451,14 +451,17 @@
         <li class="card">
           <div class="meta">Karna<br>2026</div>
           <div>
-            <h3><a href="https://www.karna.pro/en" target="_blank" rel="noopener">Karna platform<span class="arrow" aria-hidden="true">↗</span></a></h3>
-            <p>Karna runs barbershops, salons, spas and clinics from one system: an appointment book with one column per provider, a POS with BCA QRIS payments and merged bills, CRM that sends automatic WhatsApp messages to customers who are due to come back, membership and loyalty, commission, stock, and 34 built-in reports across many outlets. As tech lead I designed the backend as a Go modular monolith (clean/hexagonal, gRPC, PostgreSQL, MongoDB, Redis, OpenTelemetry) on GKE with GitLab CI and Argo CD, and integrated BCA QRIS and SATUSEHAT health records.</p>
+            <h3><a href="https://www.karna.pro/en" target="_blank" rel="noopener">Karna wellness operations platform<span class="arrow" aria-hidden="true">↗</span></a></h3>
+            <p>Karna is an operations system for wellness businesses: barbershops, salons, spas and clinics, often with several outlets. The hard part is that one visit touches many rules at once. A hair-coloring visit can be a multi-step package where each step has its own provider and time slot. The price depends on the provider's staff level at that outlet. Commission is calculated per outlet and staff group from the price before discounts. The color formula is saved for the next visit, and the materials used come out of stock when the bill is paid, valued at weighted-average cost per outlet.</p>
+            <p>Around each visit sit the rules of the floor and the back office. Staff shifts and breaks decide which slots are open, and a fairness mode shares customers across staff. Merged bills keep each bill's commission and coupons. Memberships carry deposit balances, stock transfers and stock counts need approval, and four roles get access per menu. Each outlet can have its own prices, stock and settings, while the owner sees every outlet together.</p>
+            <p>As tech lead I designed the backend to keep these rules consistent across the Dashboard, the POS and the Staff App: a Go modular monolith with clean/hexagonal architecture (30 domain modules, gRPC, PostgreSQL, MongoDB, Redis, OpenTelemetry) on GKE with GitLab CI and Argo CD. I also integrated BCA QRIS payments and SATUSEHAT health records.</p>
             <div class="gallery">
               <figure class="shot product"><a href="img/karna-appointment-book.webp" target="_blank" rel="noopener"><img src="img/karna-appointment-book.webp" width="1400" height="884" loading="lazy" alt="Appointment Book in the Karna POS with one column per provider and bookings for Anita, Wawan, Budi and Clara"></a><figcaption>Appointment Book in the POS</figcaption></figure>
               <figure class="shot product"><a href="img/karna-checkout.webp" target="_blank" rel="noopener"><img src="img/karna-checkout.webp" width="1400" height="875" loading="lazy" alt="Checkout in the Karna POS with payment channels including QRIS BCA and a printed receipt"></a><figcaption>Checkout with QRIS BCA</figcaption></figure>
             </div>
             <div class="metrics">
               <span class="metric"><b>30</b> domain modules</span>
+              <span class="metric"><b>3</b> apps: Dashboard, POS, Staff App</span>
               <span class="metric"><b>34</b> built-in reports</span>
             </div>
             <ul class="chips" aria-label="Technologies"><li>Go</li><li>gRPC</li><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li><li>GKE</li><li>Argo CD</li></ul>
