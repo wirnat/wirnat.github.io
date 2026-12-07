@@ -157,6 +157,13 @@
   .print-only { display: none !important; }
   .panel .list + .sub { margin-top: 36px; }
   .shot { margin: 14px 0 0; }
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; align-items: start; }
+  .gallery .shot { margin: 0; }
+  .gallery .shot:only-child { grid-column: span 2; }
+  .shot.product a { padding: 10px; background: #0e1a33; }
+  @media (prefers-color-scheme: light) { .shot.product a { background: #eaf0f8; } }
+  @media print { .shot.product a { background: none; } }
+  @media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } .gallery .shot:only-child { grid-column: auto; } }
   .shot a { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
   .shot img { display: block; width: 100%; height: auto; transition: transform 0.3s; }
   .shot a:hover img { transform: scale(1.02); }
@@ -341,7 +348,7 @@
     <div class="tabs-anchor" aria-hidden="true"></div>
     <div class="tabbar" role="tablist" aria-label="Work history">
       <button role="tab" id="tab-experience" aria-controls="experience" aria-selected="true">Experience<span class="count">5</span></button>
-      <button role="tab" id="tab-portfolio" aria-controls="portfolio" aria-selected="false" tabindex="-1">Portfolio<span class="count">11</span></button>
+      <button role="tab" id="tab-portfolio" aria-controls="portfolio" aria-selected="false" tabindex="-1">Portfolio<span class="count">13</span></button>
       <button role="tab" id="tab-side-hustle" aria-controls="side-hustle" aria-selected="false" tabindex="-1">Side hustle<span class="count">4</span></button>
     </div>
 
@@ -411,15 +418,50 @@
         <li class="card">
           <div class="meta">Karna<br>2026</div>
           <div>
-            <h3>WhatsApp AI receptionist</h3>
-            <p>Customers book through a WhatsApp chat. The agent checks the outlet's real calendar, creates the booking, and hands the chat to a cashier in the POS when a person needs to step in. Every prompt or model change runs against 204 test cases taken from real conversations, using deterministic tool-call checks and LLM judges.</p>
-            <figure class="shot"><a href="https://karna.pro" target="_blank" rel="noopener"><img src="img/karna-receptionist.webp" width="1200" height="565" loading="lazy" alt="Karna landing page showing an AI receptionist reply on WhatsApp that books Kak Lenka at 12 tomorrow"></a><figcaption>Karna landing page, karna.pro</figcaption></figure>
+            <h3><a href="https://www.karna.pro/en/features/ai-resepsionis" target="_blank" rel="noopener">WhatsApp AI receptionist<span class="arrow" aria-hidden="true">↗</span></a></h3>
+            <p>The AI receptionist answers customers on the outlet's WhatsApp about services, prices, open slots, points and promos, then books the appointment into the same schedule the cashier uses. Cashiers see every conversation in the POS and can take one over at any time. The AI stays quiet until they hand it back.</p>
+            <p>Owners decide what the AI may do per outlet: which abilities are on, which items it must not offer, the upsell order, who handles complaints, and how bookings are spread across staff. They can try it in a test conversation where bookings are only simulated. Every prompt or model change runs against 204 test cases taken from real conversations, using deterministic tool-call checks and LLM judges.</p>
+            <div class="gallery">
+              <figure class="shot product"><a href="img/karna-ai-chat.webp" target="_blank" rel="noopener"><img src="img/karna-ai-chat.webp" width="1400" height="1181" loading="lazy" alt="AI chat panel in the Karna POS: the AI receptionist offers Clara three Creambath slots and books the 11:00 appointment with Maya"></a><figcaption>AI chat in the POS</figcaption></figure>
+              <figure class="shot product"><a href="img/karna-ai-settings.webp" target="_blank" rel="noopener"><img src="img/karna-ai-settings.webp" width="1400" height="773" loading="lazy" alt="AI receptionist settings in the Karna Dashboard with switches for booking, availability, service catalog, product catalog, shift and outlet info abilities"></a><figcaption>AI settings in the Dashboard</figcaption></figure>
+            </div>
             <div class="metrics">
               <span class="metric"><b>6 months</b> live</span>
               <span class="metric"><b>2 of 3</b> bookings without staff</span>
               <span class="metric">p95 reply latency <b>47 s to 25 s</b></span>
             </div>
             <ul class="chips" aria-label="Technologies"><li>Go</li><li>LLM tool calling</li><li>RAG</li><li>pgvector</li><li>Evals</li><li>OpenTelemetry</li></ul>
+          </div>
+        </li>
+        <li class="card">
+          <div class="meta">Karna<br>2026</div>
+          <div>
+            <h3><a href="https://www.karna.pro/en/features/asisten-laporan" target="_blank" rel="noopener">Report Assistant<span class="arrow" aria-hidden="true">↗</span></a></h3>
+            <p>Owners build their own reports in the Karna Dashboard by chatting with the Report Assistant. When a request is ambiguous, the assistant asks first. For example, "best-selling" can mean revenue or number of transactions. It then drafts a block (a number, ranking, table or chart) with SQL over reporting views and shows which views it used. The owner checks the preview, places it in the report and saves the report to the Report Library. Refusals are deterministic server-side checks, so answers come only from the data.</p>
+            <div class="gallery">
+              <figure class="shot product"><a href="img/karna-report-assistant.webp" target="_blank" rel="noopener"><img src="img/karna-report-assistant.webp" width="1400" height="983" loading="lazy" alt="Report Assistant in the Karna Dashboard asking whether best-selling means revenue or transactions, then previewing a ranking of top services from rpt_sales_lines and rpt_services"></a><figcaption>Report Assistant in the Dashboard</figcaption></figure>
+            </div>
+            <div class="metrics">
+              <span class="metric"><b>6</b> block types</span>
+              <span class="metric">totals checked against <b>net sales</b></span>
+            </div>
+            <ul class="chips" aria-label="Technologies"><li>Text-to-SQL</li><li>LLM tool calling</li><li>PostgreSQL</li><li>Reporting views</li></ul>
+          </div>
+        </li>
+        <li class="card">
+          <div class="meta">Karna<br>2026</div>
+          <div>
+            <h3><a href="https://www.karna.pro/en" target="_blank" rel="noopener">Karna platform<span class="arrow" aria-hidden="true">↗</span></a></h3>
+            <p>Karna runs barbershops, salons, spas and clinics from one system: an appointment book with one column per provider, a POS with BCA QRIS payments and merged bills, CRM that sends automatic WhatsApp messages to customers who are due to come back, membership and loyalty, commission, stock, and 34 built-in reports across many outlets. As tech lead I designed the backend as a Go modular monolith (clean/hexagonal, gRPC, PostgreSQL, MongoDB, Redis, OpenTelemetry) on GKE with GitLab CI and Argo CD, and integrated BCA QRIS and SATUSEHAT health records.</p>
+            <div class="gallery">
+              <figure class="shot product"><a href="img/karna-appointment-book.webp" target="_blank" rel="noopener"><img src="img/karna-appointment-book.webp" width="1400" height="884" loading="lazy" alt="Appointment Book in the Karna POS with one column per provider and bookings for Anita, Wawan, Budi and Clara"></a><figcaption>Appointment Book in the POS</figcaption></figure>
+              <figure class="shot product"><a href="img/karna-checkout.webp" target="_blank" rel="noopener"><img src="img/karna-checkout.webp" width="1400" height="875" loading="lazy" alt="Checkout in the Karna POS with payment channels including QRIS BCA and a printed receipt"></a><figcaption>Checkout with QRIS BCA</figcaption></figure>
+            </div>
+            <div class="metrics">
+              <span class="metric"><b>30</b> domain modules</span>
+              <span class="metric"><b>34</b> built-in reports</span>
+            </div>
+            <ul class="chips" aria-label="Technologies"><li>Go</li><li>gRPC</li><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li><li>GKE</li><li>Argo CD</li></ul>
           </div>
         </li>
         <li class="card">
