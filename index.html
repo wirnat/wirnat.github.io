@@ -341,7 +341,7 @@
     <div class="tabs-anchor" aria-hidden="true"></div>
     <div class="tabbar" role="tablist" aria-label="Work history">
       <button role="tab" id="tab-experience" aria-controls="experience" aria-selected="true">Experience<span class="count">5</span></button>
-      <button role="tab" id="tab-portfolio" aria-controls="portfolio" aria-selected="false" tabindex="-1">Portfolio<span class="count">9</span></button>
+      <button role="tab" id="tab-portfolio" aria-controls="portfolio" aria-selected="false" tabindex="-1">Portfolio<span class="count">11</span></button>
       <button role="tab" id="tab-side-hustle" aria-controls="side-hustle" aria-selected="false" tabindex="-1">Side hustle<span class="count">4</span></button>
     </div>
 
@@ -409,7 +409,7 @@
       <h3 class="sub">Recent work, 2022 - now</h3>
       <ol class="list">
         <li class="card">
-          <div class="meta">Karna</div>
+          <div class="meta">Karna<br>2026</div>
           <div>
             <h3>WhatsApp AI receptionist</h3>
             <p>Customers book through a WhatsApp chat. The agent checks the outlet's real calendar, creates the booking, and hands the chat to a cashier in the POS when a person needs to step in. Every prompt or model change runs against 204 test cases taken from real conversations, using deterministic tool-call checks and LLM judges.</p>
@@ -423,7 +423,7 @@
           </div>
         </li>
         <li class="card">
-          <div class="meta">Karna</div>
+          <div class="meta">Karna<br>2026</div>
           <div>
             <h3>AI-run office</h3>
             <p>An engine where role-based agents take work from a user story to tested, deployed code, from a content idea to a scheduled post, and from prospect research to Instagram outreach and the CRM. It has a job queue, schedules, per-team cost budgets and permission guards. A person approves publishing, schema migrations, deploys and server changes.</p>
@@ -462,20 +462,20 @@
           </div>
         </li>
         <li class="card">
-          <div class="meta">Aksara · Dinaran</div>
+          <div class="meta">Aksara<br>2025 - 2026</div>
           <div>
-            <h3><a href="https://dinaran-gold.com" target="_blank" rel="noopener">Dinaran gold investment platform<span class="arrow" aria-hidden="true">↗</span></a></h3>
-            <p>I led the Flutter app in 2022, then the backend migration from Laravel to Go in 2023.</p>
-            <figure class="shot"><a href="https://dinaran-gold.com" target="_blank" rel="noopener"><img src="img/dinaran.webp" width="1200" height="600" loading="lazy" alt="Dinaran landing page with the mobile app showing a gold balance"></a><figcaption>dinaran-gold.com today</figcaption></figure>
+            <h3><a href="https://hairkatz.com/" target="_blank" rel="noopener">HairKatz barbershop POS<span class="arrow" aria-hidden="true">↗</span></a></h3>
+            <p>A POS for barbershops with a free plan: booking management, transactions and digital payments, automatic commission splits, staff hours and attendance, stock per branch, and reports. I worked full-stack on the Go backend (Echo, GORM, PostgreSQL) and the Flutter POS app. My work includes the appointment book with cashier controls, multi-outlet support, capster break times, promotion codes and the affiliate APIs.</p>
+            <figure class="shot"><a href="https://hairkatz.com/" target="_blank" rel="noopener"><img src="img/hairkatz.webp" width="1200" height="817" loading="lazy" alt="HairKatz landing page with the Bookings screen of the POS"></a><figcaption>hairkatz.com today</figcaption></figure>
             <div class="metrics">
-              <span class="metric">up to <b>200,000</b> users</span>
-              <span class="metric"><b>1M+</b> transactions per day</span>
+              <span class="metric"><b>45</b> backend modules</span>
+              <span class="metric">Android app on <b>Google Play</b></span>
             </div>
-            <ul class="chips" aria-label="Technologies"><li>Go</li><li>Laravel</li><li>Flutter</li></ul>
+            <ul class="chips" aria-label="Technologies"><li>Go</li><li>Echo</li><li>GORM</li><li>PostgreSQL</li><li>Flutter</li><li>Firebase</li></ul>
           </div>
         </li>
         <li class="card">
-          <div class="meta">Urban Group</div>
+          <div class="meta">Urban Group<br>2023 - 2025</div>
           <div>
             <h3>Product traceability and factory automation</h3>
             <p>Distribution, aggregation and anti-counterfeit services with QR activation for the group's skincare products. Together with mechatronics engineers, I automated the factory line.</p>
@@ -506,6 +506,47 @@
               <span class="metric">process time <b>4 h to 2 h</b></span>
             </div>
             <ul class="chips" aria-label="Technologies"><li>Go microservices</li><li>QR activation</li></ul>
+          </div>
+        </li>
+        <li class="card">
+          <div class="meta">Aksara<br>2023</div>
+          <div>
+            <h3>MS Glow Aesthetic Clinic POS</h3>
+            <p>A POS engine for MS Glow aesthetic clinics, written in Go as a modular monolith with clean architecture so that one engine can serve different businesses, including clinics and barbershops. It handles service booking by time slot, retail and wholesale orders, invoicing, discounts, split bills and online payment, member tiers, subscriptions and chat. As a full-stack developer I built sales and settlement reports, payment methods per company, wholesale and retail pricing, the OTP middleware and media flags.</p>
+            <figure class="shot diagram">
+              <svg viewBox="0 0 640 306" role="img" aria-label="Diagram of the POS engine modules: orders, catalog, discounts, payments, people and business, all running on one Go engine.">
+                <rect x="20" y="16" width="600" height="44" rx="8" class="d-base"/>
+                <text x="320" y="43" text-anchor="middle" class="d-text">One Go POS engine · clean architecture · modular monolith</text>
+                <g class="d-steps">
+                  <rect x="20" y="78" width="190" height="98" rx="10"/><rect x="225" y="78" width="190" height="98" rx="10"/><rect x="430" y="78" width="190" height="98" rx="10"/>
+                  <rect x="20" y="192" width="190" height="98" rx="10"/><rect x="225" y="192" width="190" height="98" rx="10"/><rect x="430" y="192" width="190" height="98" rx="10"/>
+                </g>
+                <g class="d-text" text-anchor="middle"><text x="115" y="112">Orders</text><text x="320" y="112">Catalog</text><text x="525" y="112">Discounts</text><text x="115" y="226">Payments</text><text x="320" y="226">People</text><text x="525" y="226">Business</text></g>
+                <g class="d-small" text-anchor="middle">
+                  <text x="115" y="138">Services by time slot</text><text x="115" y="155">retail, wholesale, GRN</text>
+                  <text x="320" y="138">Products, services</text><text x="320" y="155">bundles, formulas</text>
+                  <text x="525" y="138">Vouchers, item and</text><text x="525" y="155">bonus discounts</text>
+                  <text x="115" y="252">Split bill, online</text><text x="115" y="269">and custom methods</text>
+                  <text x="320" y="252">Customers, member tiers</text><text x="320" y="269">service staff, roles</text>
+                  <text x="525" y="252">Subscriptions, chat</text><text x="525" y="269">nested companies</text>
+                </g>
+              </svg>
+              <figcaption>Modules of the POS engine</figcaption>
+            </figure>
+            <ul class="chips" aria-label="Technologies"><li>Go</li><li>Clean architecture</li><li>Modular monolith</li><li>Next.js</li></ul>
+          </div>
+        </li>
+        <li class="card">
+          <div class="meta">Aksara<br>2022 - 2023</div>
+          <div>
+            <h3><a href="https://dinaran-gold.com" target="_blank" rel="noopener">Dinaran gold investment platform<span class="arrow" aria-hidden="true">↗</span></a></h3>
+            <p>I led the Flutter app in 2022, then the backend migration from Laravel to Go in 2023.</p>
+            <figure class="shot"><a href="https://dinaran-gold.com" target="_blank" rel="noopener"><img src="img/dinaran.webp" width="1200" height="600" loading="lazy" alt="Dinaran landing page with the mobile app showing a gold balance"></a><figcaption>dinaran-gold.com today</figcaption></figure>
+            <div class="metrics">
+              <span class="metric">up to <b>200,000</b> users</span>
+              <span class="metric"><b>1M+</b> transactions per day</span>
+            </div>
+            <ul class="chips" aria-label="Technologies"><li>Go</li><li>Laravel</li><li>Flutter</li></ul>
           </div>
         </li>
       </ol>
@@ -576,11 +617,11 @@
           <div class="meta">2019 - Present</div>
           <div>
             <h3>Co-founder <span class="at">· Aksara Teknologi Utama</span></h3>
-            <p>A software house I co-founded. We build client systems such as the Dinaran app, the MS Glow POS and the HairKadz booking app.</p>
+            <p>A software house I co-founded. We build client systems such as the Dinaran app, the MS Glow clinic POS and the HairKatz barbershop POS.</p>
             <ul>
               <li>Dinaran: led the Flutter app (2022) and the backend migration from Laravel to Go (2023).</li>
-              <li>Backend lead for the MS Glow core POS and Go developer for the MS Glow Aesthetic Clinic POS (2022); Celuk Silver Village supply chain (2020).</li>
-              <li>Mobile lead (Flutter) for Lukspet and SinarDjaya POS (2020-2021); project manager for HairKadz barbershop POS and booking app (2022).</li>
+              <li>Backend lead for the MS Glow core POS (2022) and full-stack developer for the MS Glow Aesthetic Clinic POS (2023); Celuk Silver Village supply chain (2020).</li>
+              <li>Mobile lead (Flutter) for Luks Pet and SinarDjaya POS (2020-2021); project manager and later full-stack developer for the HairKatz barbershop POS.</li>
             </ul>
           </div>
         </li>
