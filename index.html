@@ -156,10 +156,30 @@
   .panel .sub ~ .sub { margin-top: 36px; }
   .print-only { display: none !important; }
   .panel .list + .sub { margin-top: 36px; }
-  .shots { display: grid; gap: 8px; margin-top: 14px; }
-  .shots a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
-  .shots img { display: block; width: 100%; height: 100%; height: auto; transition: transform 0.3s; }
-  .shots a:hover img { transform: scale(1.03); }
+  .shot { margin: 14px 0 0; }
+  .shot a { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }
+  .shot img { display: block; width: 100%; height: auto; transition: transform 0.3s; }
+  .shot a:hover img { transform: scale(1.02); }
+  .shot figcaption { margin-top: 6px; font: 400 0.72rem/1.4 var(--mono); color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .diagram svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+  .diagram .d-steps rect { fill: var(--bg); stroke: var(--line); stroke-width: 1.2; }
+  .diagram .d-steps rect.d-final { stroke: var(--accent); }
+  .diagram .d-text { fill: var(--strong); font: 500 13px var(--sans); }
+  .diagram .d-small { fill: var(--muted); font: 400 11px var(--mono); }
+  .diagram .d-lane-label { fill: var(--muted); font: 500 10px var(--mono); letter-spacing: 0.1em; }
+  .diagram .d-line path { stroke: var(--muted); stroke-width: 1.3; fill: none; }
+  .diagram .d-arrowhead { fill: var(--muted); }
+  .diagram .d-gate circle { fill: var(--accent); }
+  .diagram .d-gate-mark path { stroke: var(--bg); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .diagram .d-base { fill: var(--accent-soft); stroke: none; }
+  .diagram .d-icon rect, .diagram .d-icon path { fill: var(--accent); }
+  .diagram .d-icon .d-outline { fill: none; stroke: var(--accent); stroke-width: 2; }
+  @media (max-width: 600px) {
+    .diagram { overflow-x: auto; scrollbar-width: thin; }
+    .diagram svg { min-width: 580px; }
+    .diagram figcaption::after { content: "· swipe to see more"; }
+  }
+  .d-key { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); display: inline-block; }
   .lede p { margin: 0 0 16px; }
   .lede strong { color: var(--strong); font-weight: 500; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 32px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
@@ -175,6 +195,7 @@
     transition: background 0.2s, border-color 0.2s;
   }
   .card:hover { background: var(--surface); border-color: var(--line); }
+  .card > div { min-width: 0; }
   .card .meta { font: 500 0.75rem/1.6 var(--mono); color: var(--muted); letter-spacing: 0.02em; padding-top: 3px; text-transform: uppercase; }
   .card h3 { color: var(--strong); font-size: 1.02rem; font-weight: 600; line-height: 1.4; margin: 0; }
   .card h3 .at { color: var(--muted); font-weight: 400; }
@@ -392,6 +413,7 @@
           <div>
             <h3>WhatsApp AI receptionist</h3>
             <p>Customers book through a WhatsApp chat. The agent checks the outlet's real calendar, creates the booking, and hands the chat to a cashier in the POS when a person needs to step in. Every prompt or model change runs against 204 test cases taken from real conversations, using deterministic tool-call checks and LLM judges.</p>
+            <figure class="shot"><a href="https://karna.pro" target="_blank" rel="noopener"><img src="img/karna-receptionist.webp" width="1200" height="565" loading="lazy" alt="Karna landing page showing an AI receptionist reply on WhatsApp that books Kak Lenka at 12 tomorrow"></a><figcaption>Karna landing page, karna.pro</figcaption></figure>
             <div class="metrics">
               <span class="metric"><b>6 months</b> live</span>
               <span class="metric"><b>2 of 3</b> bookings without staff</span>
@@ -405,6 +427,32 @@
           <div>
             <h3>AI-run office</h3>
             <p>An engine where role-based agents take work from a user story to tested, deployed code, from a content idea to a scheduled post, and from prospect research to Instagram outreach and the CRM. It has a job queue, schedules, per-team cost budgets and permission guards. A person approves publishing, schema migrations, deploys and server changes.</p>
+            <figure class="shot diagram">
+              <svg viewBox="0 0 640 336" role="img" aria-label="Diagram: three agent teams. Development goes from story to code to tests, a person approves, then deploy. Marketing goes from idea to script to design, a person approves, then the post is scheduled. Sales goes from research to outreach to CRM to the WhatsApp agent. A job queue with schedules, per-team budgets and permission guards runs underneath.">
+                <defs><marker id="ar1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="d-arrowhead"/></marker></defs>
+                <g class="d-lane-label"><text x="20" y="64">DEVELOPMENT</text><text x="20" y="154">MARKETING</text><text x="20" y="244">SALES</text></g>
+                <g class="d-steps">
+                  <rect x="130" y="40" width="92" height="40" rx="8"/><rect x="248" y="40" width="92" height="40" rx="8"/><rect x="366" y="40" width="92" height="40" rx="8"/><rect x="514" y="40" width="100" height="40" rx="8" class="d-final"/>
+                  <rect x="130" y="130" width="92" height="40" rx="8"/><rect x="248" y="130" width="92" height="40" rx="8"/><rect x="366" y="130" width="92" height="40" rx="8"/><rect x="514" y="130" width="100" height="40" rx="8" class="d-final"/>
+                  <rect x="130" y="220" width="92" height="40" rx="8"/><rect x="248" y="220" width="92" height="40" rx="8"/><rect x="366" y="220" width="92" height="40" rx="8"/><rect x="514" y="220" width="100" height="40" rx="8" class="d-final"/>
+                </g>
+                <g class="d-text" text-anchor="middle">
+                  <text x="176" y="64">Story</text><text x="294" y="64">Code</text><text x="412" y="64">Tests</text><text x="564" y="64">Deploy</text>
+                  <text x="176" y="154">Idea</text><text x="294" y="154">Script</text><text x="412" y="154">Design</text><text x="564" y="154">Post</text>
+                  <text x="176" y="244">Research</text><text x="294" y="244">Outreach</text><text x="412" y="244">CRM</text><text x="564" y="244">WA agent</text>
+                </g>
+                <g class="d-line" marker-end="url(#ar1)">
+                  <path d="M222 60H246"/><path d="M340 60H364"/><path d="M458 60H512"/>
+                  <path d="M222 150H246"/><path d="M340 150H364"/><path d="M458 150H512"/>
+                  <path d="M222 240H246"/><path d="M340 240H364"/><path d="M458 240H512"/>
+                </g>
+                <g class="d-gate"><circle cx="485" cy="60" r="11"/><circle cx="485" cy="150" r="11"/></g>
+                <g class="d-gate-mark"><path d="M480 60l3.5 3.5 6.5-7"/><path d="M480 150l3.5 3.5 6.5-7"/></g>
+                <rect x="20" y="286" width="594" height="34" rx="8" class="d-base"/>
+                <text x="317" y="307" text-anchor="middle" class="d-small">job queue · schedules · per-team budgets · permission guards</text>
+              </svg>
+              <figcaption><span class="d-key"></span> a person approves before deploy and publishing</figcaption>
+            </figure>
             <div class="metrics">
               <span class="metric"><b>10+</b> teams</span>
               <span class="metric"><b>35</b> workflows</span>
@@ -418,6 +466,7 @@
           <div>
             <h3><a href="https://dinaran-gold.com" target="_blank" rel="noopener">Dinaran gold investment platform<span class="arrow" aria-hidden="true">↗</span></a></h3>
             <p>I led the Flutter app in 2022, then the backend migration from Laravel to Go in 2023.</p>
+            <figure class="shot"><a href="https://dinaran-gold.com" target="_blank" rel="noopener"><img src="img/dinaran.webp" width="1200" height="600" loading="lazy" alt="Dinaran landing page with the mobile app showing a gold balance"></a><figcaption>dinaran-gold.com today</figcaption></figure>
             <div class="metrics">
               <span class="metric">up to <b>200,000</b> users</span>
               <span class="metric"><b>1M+</b> transactions per day</span>
@@ -430,6 +479,28 @@
           <div>
             <h3>Product traceability and factory automation</h3>
             <p>Distribution, aggregation and anti-counterfeit services with QR activation for the group's skincare products. Together with mechatronics engineers, I automated the factory line.</p>
+            <figure class="shot diagram">
+              <svg viewBox="0 0 640 230" role="img" aria-label="Diagram: products get a QR code on the factory line, units are grouped into cartons, cartons are tracked from warehouse to store, and customers scan the QR code to check that the product is genuine.">
+                <defs><marker id="ar2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="d-arrowhead"/></marker></defs>
+                <g class="d-steps"><rect x="16" y="30" width="132" height="150" rx="10"/><rect x="170" y="30" width="132" height="150" rx="10"/><rect x="324" y="30" width="132" height="150" rx="10"/><rect x="478" y="30" width="146" height="150" rx="10" class="d-final"/></g>
+                <g class="d-icon">
+                  <rect x="64" y="50" width="36" height="36" rx="3" class="d-outline"/><rect x="69" y="55" width="10" height="10"/><rect x="85" y="55" width="10" height="10"/><rect x="69" y="71" width="10" height="10"/><rect x="87" y="73" width="6" height="6"/>
+                  <rect x="214" y="58" width="20" height="20" rx="2"/><rect x="238" y="58" width="20" height="20" rx="2"/><rect x="210" y="52" width="52" height="32" rx="3" class="d-outline"/>
+                  <path d="M362 82V64l28-12 28 12v18" class="d-outline"/><rect x="380" y="68" width="20" height="14" rx="1"/>
+                  <rect x="537" y="48" width="28" height="42" rx="5" class="d-outline"/><rect x="544" y="58" width="14" height="14" rx="1"/>
+                </g>
+                <g class="d-text" text-anchor="middle"><text x="82" y="118">Factory line</text><text x="236" y="118">Aggregation</text><text x="390" y="118">Distribution</text><text x="551" y="118">Customer</text></g>
+                <g class="d-small" text-anchor="middle">
+                  <text x="82" y="142">Each product</text><text x="82" y="158">gets a QR code</text>
+                  <text x="236" y="142">Units grouped</text><text x="236" y="158">into cartons</text>
+                  <text x="390" y="142">Tracked from</text><text x="390" y="158">warehouse to store</text>
+                  <text x="551" y="142">Scans the QR to</text><text x="551" y="158">check it is genuine</text>
+                </g>
+                <g class="d-line" marker-end="url(#ar2)"><path d="M148 105H168"/><path d="M302 105H322"/><path d="M456 105H476"/></g>
+                <text x="320" y="214" text-anchor="middle" class="d-small">line automated with mechatronics engineers: 50 fewer workers, 4 h to 2 h</text>
+              </svg>
+              <figcaption>How the traceability flow works</figcaption>
+            </figure>
             <div class="metrics">
               <span class="metric"><b>50</b> fewer workers needed</span>
               <span class="metric">process time <b>4 h to 2 h</b></span>
@@ -443,8 +514,9 @@
         <li class="card">
           <div class="meta">2019 - 2020</div>
           <div>
-            <h3>Refeed.id e-commerce platform</h3>
-            <p>An online-shop platform with payments, marketing tools, shop management, and reseller and dropship programs, connected to Viralmu and iPaymu. I built the core engine, the admin, reseller and dropshipper backends, a chatbot system and Store v2. I also built the payment flow: the iPaymu integration and split payments for dropshippers.</p>
+            <h3><a href="https://resellr.id" target="_blank" rel="noopener">Refeed.id, now Resellr.id<span class="arrow" aria-hidden="true">↗</span></a></h3>
+            <p>An online-shop platform with payments, marketing tools, shop management, and reseller and dropship programs, connected to Viralmu and iPaymu. It runs today as Resellr.id. I built the core engine, the admin, reseller and dropshipper backends, a chatbot system and Store v2. I also built the payment flow: the iPaymu integration and split payments for dropshippers.</p>
+            <figure class="shot"><a href="https://resellr.id" target="_blank" rel="noopener"><img src="img/resellr.webp" width="1200" height="598" loading="lazy" alt="Resellr.id landing page"></a><figcaption>Resellr.id today</figcaption></figure>
             <div class="metrics">
               <span class="metric"><b>25K+</b> merchants</span>
               <span class="metric"><b>93K+</b> promoters ready to dropship</span>
@@ -458,6 +530,7 @@
           <div>
             <h3>Dmarket.id for Denpasar Festival 2020</h3>
             <p>A marketplace launched by the Denpasar city government to help local small businesses hit by COVID-19. We built it in August and September 2020 on top of Refeed and Viralmu. I built voucher purchase and redemption for the festival, plus the admin and API on the Refeed side.</p>
+            <figure class="shot"><a href="img/denfest.webp" target="_blank" rel="noopener"><img src="img/denfest.webp" width="1200" height="750" loading="lazy" alt="Denpasar Festival logo"></a><figcaption>Denpasar Festival, the event Dmarket.id was built for</figcaption></figure>
             <div class="metrics">
               <span class="metric">about <b>1,000</b> merchants</span>
               <span class="metric">almost <b>Rp5 billion</b> in transactions</span>
@@ -470,6 +543,7 @@
           <div>
             <h3>Kopebi Bali marketplace</h3>
             <p>A marketplace for members of Kopebi, the Bank Indonesia staff cooperative in Bali, connected to Refeed and iPaymu. I built the merchant dashboard, the admin dashboard and payment by salary deduction.</p>
+            <figure class="shot"><a href="img/kopebi.webp" target="_blank" rel="noopener"><img src="img/kopebi.webp" width="1200" height="750" loading="lazy" alt="Kopebi Bali logo"></a><figcaption>Kopebi, the Bank Indonesia staff cooperative in Bali</figcaption></figure>
             <ul class="chips" aria-label="Technologies"><li>Marketplace</li><li>iPaymu</li><li>Payroll payment</li></ul>
           </div>
         </li>
@@ -478,9 +552,7 @@
           <div>
             <h3>Restaurant management and POS app</h3>
             <p>A tablet app for a restaurant client that combines restaurant management with a POS. It covers dine in with a table layout, take away, delivery, bill management with merged bills, payment integration and kitchen management.</p>
-            <div class="shots">
-              <a href="img/resto-pos-order.webp" target="_blank" rel="noopener"><img src="img/resto-pos-order.webp" width="1083" height="677" loading="lazy" alt="Order screen with menu categories, item cards and the bill for table 6"></a>
-            </div>
+            <figure class="shot"><a href="img/resto-pos-order.webp" target="_blank" rel="noopener"><img src="img/resto-pos-order.webp" width="1083" height="677" loading="lazy" alt="Order screen with menu categories, item cards and the bill for table 6"></a><figcaption>Order screen (customer name blurred)</figcaption></figure>
             <ul class="chips" aria-label="Technologies"><li>Flutter</li><li>Tablet POS</li><li>Payment integration</li></ul>
           </div>
         </li>
